@@ -15,14 +15,15 @@ import random
 import time
 
 from shared.datasets import DATA_DIR, write_points
-from shared.generators import gen_thin_band, gen_uniform
+from shared.generators import gen_thin_band, gen_uniform, gen_clustered
 
-SIZES = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]   # 8 mức
+SIZES = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]   # 10 mức
 SETS_PER_SIZE = 5
 BASE_SEED = 20261115
-KINDS = {                      # tên kind -> (số hiệu để tạo seed, hàm sinh)
-    "uniform": (0, gen_uniform),
+KINDS = {
+    "uniform":   (0, gen_uniform),
     "thin_band": (1, gen_thin_band),
+    "clustered": (2, gen_clustered),      # số hiệu 2: không được trùng số cũ
 }
 
 

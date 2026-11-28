@@ -1,6 +1,8 @@
 {
  "base_seed": 20261115,
  "sizes": [
+  100,
+  200,
   500,
   1000,
   2000,
@@ -13,9 +15,80 @@
  "sets_per_size": 5,
  "kinds": [
   "uniform",
-  "thin_band"
+  "thin_band",
+  "clustered"
  ],
  "datasets": [
+  {
+   "kind": "uniform",
+   "n": 100,
+   "index": 0,
+   "seed": 20262115,
+   "file": "uniform_n100_0.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 100,
+   "index": 1,
+   "seed": 20262116,
+   "file": "uniform_n100_1.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 100,
+   "index": 2,
+   "seed": 20262117,
+   "file": "uniform_n100_2.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 100,
+   "index": 3,
+   "seed": 20262118,
+   "file": "uniform_n100_3.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 100,
+   "index": 4,
+   "seed": 20262119,
+   "file": "uniform_n100_4.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 200,
+   "index": 0,
+   "seed": 20263115,
+   "file": "uniform_n200_0.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 200,
+   "index": 1,
+   "seed": 20263116,
+   "file": "uniform_n200_1.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 200,
+   "index": 2,
+   "seed": 20263117,
+   "file": "uniform_n200_2.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 200,
+   "index": 3,
+   "seed": 20263118,
+   "file": "uniform_n200_3.txt"
+  },
+  {
+   "kind": "uniform",
+   "n": 200,
+   "index": 4,
+   "seed": 20263119,
+   "file": "uniform_n200_4.txt"
+  },
   {
    "kind": "uniform",
    "n": 500,
@@ -298,6 +371,76 @@
   },
   {
    "kind": "thin_band",
+   "n": 100,
+   "index": 0,
+   "seed": 120262115,
+   "file": "thin_band_n100_0.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 100,
+   "index": 1,
+   "seed": 120262116,
+   "file": "thin_band_n100_1.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 100,
+   "index": 2,
+   "seed": 120262117,
+   "file": "thin_band_n100_2.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 100,
+   "index": 3,
+   "seed": 120262118,
+   "file": "thin_band_n100_3.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 100,
+   "index": 4,
+   "seed": 120262119,
+   "file": "thin_band_n100_4.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 200,
+   "index": 0,
+   "seed": 120263115,
+   "file": "thin_band_n200_0.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 200,
+   "index": 1,
+   "seed": 120263116,
+   "file": "thin_band_n200_1.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 200,
+   "index": 2,
+   "seed": 120263117,
+   "file": "thin_band_n200_2.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 200,
+   "index": 3,
+   "seed": 120263118,
+   "file": "thin_band_n200_3.txt"
+  },
+  {
+   "kind": "thin_band",
+   "n": 200,
+   "index": 4,
+   "seed": 120263119,
+   "file": "thin_band_n200_4.txt"
+  },
+  {
+   "kind": "thin_band",
    "n": 500,
    "index": 0,
    "seed": 120266115,
@@ -575,6 +718,356 @@
    "index": 4,
    "seed": 121261119,
    "file": "thin_band_n100000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100,
+   "index": 0,
+   "seed": 220262115,
+   "file": "clustered_n100_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100,
+   "index": 1,
+   "seed": 220262116,
+   "file": "clustered_n100_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100,
+   "index": 2,
+   "seed": 220262117,
+   "file": "clustered_n100_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100,
+   "index": 3,
+   "seed": 220262118,
+   "file": "clustered_n100_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100,
+   "index": 4,
+   "seed": 220262119,
+   "file": "clustered_n100_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 200,
+   "index": 0,
+   "seed": 220263115,
+   "file": "clustered_n200_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 200,
+   "index": 1,
+   "seed": 220263116,
+   "file": "clustered_n200_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 200,
+   "index": 2,
+   "seed": 220263117,
+   "file": "clustered_n200_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 200,
+   "index": 3,
+   "seed": 220263118,
+   "file": "clustered_n200_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 200,
+   "index": 4,
+   "seed": 220263119,
+   "file": "clustered_n200_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 500,
+   "index": 0,
+   "seed": 220266115,
+   "file": "clustered_n500_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 500,
+   "index": 1,
+   "seed": 220266116,
+   "file": "clustered_n500_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 500,
+   "index": 2,
+   "seed": 220266117,
+   "file": "clustered_n500_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 500,
+   "index": 3,
+   "seed": 220266118,
+   "file": "clustered_n500_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 500,
+   "index": 4,
+   "seed": 220266119,
+   "file": "clustered_n500_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 1000,
+   "index": 0,
+   "seed": 220271115,
+   "file": "clustered_n1000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 1000,
+   "index": 1,
+   "seed": 220271116,
+   "file": "clustered_n1000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 1000,
+   "index": 2,
+   "seed": 220271117,
+   "file": "clustered_n1000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 1000,
+   "index": 3,
+   "seed": 220271118,
+   "file": "clustered_n1000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 1000,
+   "index": 4,
+   "seed": 220271119,
+   "file": "clustered_n1000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 2000,
+   "index": 0,
+   "seed": 220281115,
+   "file": "clustered_n2000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 2000,
+   "index": 1,
+   "seed": 220281116,
+   "file": "clustered_n2000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 2000,
+   "index": 2,
+   "seed": 220281117,
+   "file": "clustered_n2000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 2000,
+   "index": 3,
+   "seed": 220281118,
+   "file": "clustered_n2000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 2000,
+   "index": 4,
+   "seed": 220281119,
+   "file": "clustered_n2000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 5000,
+   "index": 0,
+   "seed": 220311115,
+   "file": "clustered_n5000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 5000,
+   "index": 1,
+   "seed": 220311116,
+   "file": "clustered_n5000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 5000,
+   "index": 2,
+   "seed": 220311117,
+   "file": "clustered_n5000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 5000,
+   "index": 3,
+   "seed": 220311118,
+   "file": "clustered_n5000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 5000,
+   "index": 4,
+   "seed": 220311119,
+   "file": "clustered_n5000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 10000,
+   "index": 0,
+   "seed": 220361115,
+   "file": "clustered_n10000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 10000,
+   "index": 1,
+   "seed": 220361116,
+   "file": "clustered_n10000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 10000,
+   "index": 2,
+   "seed": 220361117,
+   "file": "clustered_n10000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 10000,
+   "index": 3,
+   "seed": 220361118,
+   "file": "clustered_n10000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 10000,
+   "index": 4,
+   "seed": 220361119,
+   "file": "clustered_n10000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 20000,
+   "index": 0,
+   "seed": 220461115,
+   "file": "clustered_n20000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 20000,
+   "index": 1,
+   "seed": 220461116,
+   "file": "clustered_n20000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 20000,
+   "index": 2,
+   "seed": 220461117,
+   "file": "clustered_n20000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 20000,
+   "index": 3,
+   "seed": 220461118,
+   "file": "clustered_n20000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 20000,
+   "index": 4,
+   "seed": 220461119,
+   "file": "clustered_n20000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 50000,
+   "index": 0,
+   "seed": 220761115,
+   "file": "clustered_n50000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 50000,
+   "index": 1,
+   "seed": 220761116,
+   "file": "clustered_n50000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 50000,
+   "index": 2,
+   "seed": 220761117,
+   "file": "clustered_n50000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 50000,
+   "index": 3,
+   "seed": 220761118,
+   "file": "clustered_n50000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 50000,
+   "index": 4,
+   "seed": 220761119,
+   "file": "clustered_n50000_4.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100000,
+   "index": 0,
+   "seed": 221261115,
+   "file": "clustered_n100000_0.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100000,
+   "index": 1,
+   "seed": 221261116,
+   "file": "clustered_n100000_1.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100000,
+   "index": 2,
+   "seed": 221261117,
+   "file": "clustered_n100000_2.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100000,
+   "index": 3,
+   "seed": 221261118,
+   "file": "clustered_n100000_3.txt"
+  },
+  {
+   "kind": "clustered",
+   "n": 100000,
+   "index": 4,
+   "seed": 221261119,
+   "file": "clustered_n100000_4.txt"
   }
  ]
 }

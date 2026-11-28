@@ -20,7 +20,7 @@ ALGO_SPECS = [
     ("dc_nlog2n", "chiadetri.divide_conquer", "closest_pair_dc_nlog2n"),
     ("dc_nlogn",  "chiadetri.divide_conquer", "closest_pair_dc_nlogn"),
     # B bỏ dấu # ở dòng dưới khi luoibam/ đã có file và hàm đã nhận tham số counter:
-    # ("grid",    "luoibam.closest_pair_grid", "closest_pair_grid"),
+    ("grid",    "luoibam.closest_pair_grid", "closest_pair_grid"),
 ]
 
 REFERENCE = "brute"      # đáp án chuẩn khi so khớp
