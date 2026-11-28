@@ -28,15 +28,20 @@ MinEuclid/
 │   ├── test_all.py        # bộ kiểm thử chung cho mọi giải thuật
 │   └── data/              # dữ liệu đo do scripts/gen_data.py sinh, seed cố định
 ├── scripts/
-│   └── gen_data.py        # sinh dữ liệu đo; (đo và vẽ đồ thị: chưa có)
-└── results/           # CSV và đồ thị                       (chưa có)
+│   ├── gen_data.py        # sinh dữ liệu đo
+│   ├── run_benchmark.py   # đo thời gian và đếm phép toán, ghi CSV
+│   └── plot_results.py    # vẽ đồ thị từ CSV
+└── results/           # timing.csv, counts.csv, summary.csv, plots/
 ```
 
 ## 2. Môi trường
 
-- Python 3.8 trở lên (dùng `math.dist`). Phiên bản và cấu hình máy dùng khi đo: *(điền khi đo thực nghiệm)*
-- Phần kiểm thử chỉ dùng thư viện chuẩn, không cần cài thêm.
-- Vẽ đồ thị cần `matplotlib`: *(điền khi có script vẽ)*
+- Python 3.13 (cần từ 3.8 trở lên vì dùng `math.dist`).
+- Máy đo: 12th Gen Intel(R) Core(TM) i7-12700H, Windows 11.
+  Khi đo: cắm sạc, đóng các ứng dụng khác, không thao tác trên máy.
+- Kiểm thử chỉ dùng thư viện chuẩn, không cần cài thêm.
+- Đo và vẽ đồ thị cần: `pip install pandas matplotlib`
+  (phiên bản đã dùng: pandas 3.1.1, matplotlib 3.11.2).
 
 ## 3. Giao diện chung của các hàm
 
@@ -66,7 +71,10 @@ print(counter)    # ví dụ {'cmp': 12, 'dist': 5}
 
 | Khóa | Ý nghĩa | Giải thuật có đếm |
 |---|---|---|
-| `"dist"` | số lần tính khoảng cách | cả 3 |
+| `"dist"` | số lần tính khoảng cách | cả 4 |
+| `"rebuild"` | số lần phải xây lại lưới | lưới băm |
+| `"moved"`   | tổng số điểm được chèn lại khi xây lưới | lưới băm |
+`lưới băm có thêm tham số seed=None, chữ ký là closest_pair_grid(points, counter=None, seed=None)`
 | `"cmp"` | số lần so sánh khi sắp xếp hoặc trộn (gồm cả lần sắp theo x ban đầu) | 2 bản chia để trị |
 
 Để `counter=None` thì hàm không đếm và chạy nhanh hơn. Vì vậy khi đo thời gian không truyền `counter`, còn khi đếm phép toán thì chạy riêng một lần có `counter`.
@@ -91,9 +99,9 @@ python -m scripts.gen_data           # sinh dữ liệu đo vào tests/data/ (kh
 *(Các lệnh dưới đây điền khi script tương ứng có)*
 
 ```
-python -m luoibam.test_correctness   # kiểm thử lưới băm (của B)
-python -m scripts.<do>                # đo, xuất CSV vào results/
-python -m scripts.<ve_do_thi>         # vẽ đồ thị từ CSV
+python -m luoibam.test_correctness   # kiểm thử riêng của lưới băm
+python -m scripts.run_benchmark      # đo, ghi results/timing.csv và results/counts.csv
+python -m scripts.plot_results       # vẽ đồ thị vào results/plots/
 ```
 
 ### Dữ liệu đo
@@ -128,13 +136,45 @@ Kiểm thử qua nghĩa là chưa tìm ra input nào làm code sai. Tính đúng
 
 ## 6. Thực nghiệm
 
-*(Điền khi có số liệu: số mức n, số bộ dữ liệu mỗi mức, số lần chạy, cách chọn seed, cấu hình máy, ý nghĩa các cột CSV.)*
+**Thiết kế bộ test.** Dữ liệu do `scripts/gen_data.py` sinh với seed cố định:
+
+| Kiểu | Mô tả | Ý nghĩa |
+|---|---|---|
+| `uniform` | điểm ngẫu nhiên đều trong [-1000, 1000]² | trường hợp thường |
+| `thin_band` | x trong [0, 10⁻⁹], y rải đều trong [0, 1] | trường hợp xấu nhất của chia để trị O(n log² n) |
+| `clustered` | điểm dồn thành 5 cụm (độ lệch chuẩn 1) | khoảng cách nhỏ nhất rất bé so với kích thước dữ liệu, kiểm tra lưới băm |
+
+- 10 mức n: 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000.
+  Vét cạn (O(n²)) chỉ chạy đến n = 20000 nên có 8 mức (100 đến 20000);
+  ba giải thuật còn lại chạy đủ 10 mức.
+- Mỗi (kiểu, n) có 5 bộ dữ liệu khác nhau, mỗi bộ đo 1 lần, nên mỗi điểm trên
+  đồ thị là trung bình của 5 lần đo; thanh sai số là độ lệch chuẩn của 5 lần đó.
+- Seed: `make_seed(kind_id, n, index) = BASE_SEED + kind_id·10⁸ + n·10 + index`
+  với `BASE_SEED = 20261115`, `kind_id` = 0, 1, 2 cho uniform, thin_band, clustered.
+  Chạy lại `gen_data` luôn ra đúng cùng dữ liệu. Với lưới băm, seed của bước
+  xáo trộn là seed của bộ dữ liệu.
+
+**Cách đo.** `scripts/run_benchmark.py` đo bằng `time.perf_counter`, gọi
+`gc.collect()` trước mỗi lần đo và tắt GC trong lúc đo, không bật bộ đếm
+(để không làm chậm). Số phép toán được đếm trong một lần chạy riêng có `counter`.
+Sau mỗi bộ dữ liệu, script kiểm tra mọi giải thuật cho cùng khoảng cách.
+
+**Các file kết quả** (trong `results/`):
+- `timing.csv`: `algo, kind, n, dataset, repeat, seconds, d` (thời gian từng lần đo, giây).
+- `counts.csv`: `algo, kind, n, dataset, dist, cmp, rebuild, moved` (số phép toán;
+  vét cạn lấy công thức n(n-1)/2).
+- `summary.csv`: trung bình, độ lệch chuẩn (ms) và số lần đo của từng (giải thuật, kiểu, n).
+- `plots/`: đồ thị do `scripts/plot_results.py` vẽ từ CSV.
+
+**Cách đọc đồ thị.** Thang log-log, nét liền là thực nghiệm, nét đứt là đường
+lý thuyết nhân hằng số (trung vị của thời gian/hàm lý thuyết trên các n ≥ 2000).
 
 Lưu ý khi đọc kết quả: trên dữ liệu ngẫu nhiên thường, hai bản chia để trị có số phép so sánh gần bằng nhau. Bản O(n log² n) chỉ chậm hơn rõ rệt trên dữ liệu "dải mỏng" (x nằm trong một dải rất hẹp, y rải đều), nên bộ dữ liệu đo có kiểu này làm trường hợp xấu nhất.
 
 ## 7. Nguồn tham khảo và công cụ AI
 
 - Có dùng Claude (Anthropic) để hỗ trợ viết khung code chia để trị, bộ kiểm thử và giải thích thuật toán. Các thành viên đã đọc, chạy lại và hiểu mã nguồn của phần mình phụ trách.
+- Có dùng Claude (Anthropic) để hỗ trợ: giải thích giải thuật lưới băm và chứng minh kỳ vọng O(n) (xác suất 2/i), viết bản đầu của mã lưới băm, script đo thời gian và script vẽ đồ thị, rà soát việc ghép mã giữa hai thành viên. Các thành viên đã đọc, chạy lại và hiểu mã nguồn của phần mình phụ trách.
 - *(Bổ sung giáo trình, bài viết, bài luyện tập CSES/SPOJ... đã dùng)*
 
 ## 8. Phân công
