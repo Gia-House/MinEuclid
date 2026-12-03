@@ -74,8 +74,9 @@ print(counter)    # ví dụ {'cmp': 12, 'dist': 5}
 | `"dist"` | số lần tính khoảng cách | cả 4 |
 | `"rebuild"` | số lần phải xây lại lưới | lưới băm |
 | `"moved"`   | tổng số điểm được chèn lại khi xây lưới | lưới băm |
-`lưới băm có thêm tham số seed=None, chữ ký là closest_pair_grid(points, counter=None, seed=None)`
 | `"cmp"` | số lần so sánh khi sắp xếp hoặc trộn (gồm cả lần sắp theo x ban đầu) | 2 bản chia để trị |
+
+`lưới băm có thêm tham số seed=None, chữ ký là closest_pair_grid(points, counter=None, seed=None)`
 
 Để `counter=None` thì hàm không đếm và chạy nhanh hơn. Vì vậy khi đo thời gian không truyền `counter`, còn khi đếm phép toán thì chạy riêng một lần có `counter`.
 
@@ -94,25 +95,20 @@ Thêm giải thuật vào bộ kiểm thử chung: chỉ cần thêm một dòng
 
 ```
 python -m scripts.gen_data           # sinh dữ liệu đo vào tests/data/ (khoảng 3 giây, 72 MB)
-```
-
-*(Các lệnh dưới đây điền khi script tương ứng có)*
-
-```
 python -m luoibam.test_correctness   # kiểm thử riêng của lưới băm
 python -m scripts.run_benchmark      # đo, ghi results/timing.csv và results/counts.csv
 python -m scripts.plot_results       # vẽ đồ thị vào results/plots/
 ```
 
+
 ### Dữ liệu đo
 
-`scripts/gen_data.py` sinh 80 bộ dữ liệu: 2 kiểu × 8 mức n × 5 bộ mỗi mức.
+`scripts/gen_data.py` sinh 150 bộ dữ liệu: 3 kiểu × 10 mức n × 5 bộ mỗi mức.
 
-- Kiểu: `uniform` (ngẫu nhiên đều) và `thin_band` (dải mỏng, trường hợp xấu nhất của chia để trị O(n log² n)).
-- Mức n: 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000. Vét cạn chỉ nên chạy đến n = 10000.
+- Kiểu: `uniform` (ngẫu nhiên đều), `thin_band` (dải mỏng, trường hợp xấu nhất của chia để trị O(n log² n)) và `clustered` (tụ thành cụm).
+- Mức n: 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000. Vét cạn chỉ chạy đến n = 20000.
 - Seed cố định (xem `manifest.json` trong thư mục dữ liệu). Chạy lại script luôn ra đúng cùng dữ liệu, từng byte.
-- Thư mục `tests/data/` nặng khoảng 72 MB nên được bỏ qua trong git (`.gitignore`); ai cần thì chạy script để tạo lại.
-
+- Thư mục `tests/data/` nặng khoảng 107 MB nên được bỏ qua trong git (`.gitignore`); ai cần thì chạy script để tạo lại.
 Đọc dữ liệu trong code (dùng cho script đo):
 
 ```python
@@ -131,6 +127,7 @@ Bộ kiểm thử gồm:
 - Test biên: rỗng, 1 điểm, 2 điểm, 3 điểm, điểm trùng, toạ độ âm, cặp gần nhất cắt đường chia, nhiều điểm nằm đúng trên đường chia.
 - Test ngẫu nhiên, seed cố định, n từ 2 đến 1000, 6 kiểu dữ liệu: đều, số nguyên nhỏ, thẳng hàng, cùng x, cụm, dải mỏng.
 - Test bộ đếm: vét cạn đếm đúng n(n-1)/2 lần; bật bộ đếm không làm đổi kết quả.
+- Test riêng của lưới băm (`luoibam/test_correctness.py`): đổi seed không đổi đáp án, cùng seed cho cùng kết quả, số lần xây lại lưới và tổng điểm chèn lại khớp phân tích kỳ vọng (2·ln n và ≤ 2n).
 
 Kiểm thử qua nghĩa là chưa tìm ra input nào làm code sai. Tính đúng cho mọi input được chứng minh trong báo cáo.
 
@@ -169,7 +166,7 @@ Sau mỗi bộ dữ liệu, script kiểm tra mọi giải thuật cho cùng kho
 **Cách đọc đồ thị.** Thang log-log, nét liền là thực nghiệm, nét đứt là đường
 lý thuyết nhân hằng số (trung vị của thời gian/hàm lý thuyết trên các n ≥ 2000).
 
-Lưu ý khi đọc kết quả: trên dữ liệu ngẫu nhiên thường, hai bản chia để trị có số phép so sánh gần bằng nhau. Bản O(n log² n) chỉ chậm hơn rõ rệt trên dữ liệu "dải mỏng" (x nằm trong một dải rất hẹp, y rải đều), nên bộ dữ liệu đo có kiểu này làm trường hợp xấu nhất.
+**Lưu ý khi đọc kết quả.** Về số phép so sánh (`counts.csv`, `ops_cmp.png`), trên dữ liệu đều hai bản chia để trị gần bằng nhau (tỉ lệ ≈ 0,99 ở n = 100000), còn trên dải mỏng bản O(n log² n) tốn nhiều hơn rõ rệt và tỉ lệ tăng theo n (2,1 → 3,3 → 4,3 tại n = 100, 2000, 100000), đúng với việc dư một thừa số log n. Về thời gian chạy thật thì khác: bản O(n log n) tự trộn bằng vòng lặp Python nên có hằng số lớn, còn bản O(n log² n) dùng hàm `sorted` viết bằng C, nên trong khoảng n đã đo bản O(n log² n) không chậm hơn (trên dữ liệu đều còn nhanh hơn). Vì vậy đồ thị số phép toán thể hiện đúng lý thuyết, còn đồ thị thời gian thể hiện ảnh hưởng của hằng số cài đặt.
 
 ## 7. Nguồn tham khảo và công cụ AI
 
