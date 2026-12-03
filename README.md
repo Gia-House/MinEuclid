@@ -187,3 +187,7 @@ Lưu ý khi đọc kết quả: trên dữ liệu ngẫu nhiên thường, hai b
 | Báo cáo | Mục 1–4 | Mục 5–8 |
 
 *(Điền họ tên và mã số sinh viên của A và B.)*
+| Thành viên | Họ tên | MSSV |
+|---|---|---|
+| A | [họ tên] | [MSSV] |
+| B | Trịnh Gia Hào | 2351050040 |
